@@ -94,7 +94,6 @@ class makingModel:
                 csvPath = path + "/Target_Values.csv"
                 self.targetValuesData.to_csv(csvPath, index=False, header=False)
 
-                #result = model.summary()
 
 
             elif (self.algorithm == 'Random Forest'):
@@ -125,20 +124,19 @@ class makingModel:
 
                 accuracy=accuracy_score(y_pred=predict_Y, y_true=test_Y)
 
-                # result = model.summary()
-
-
-
 
             elif (self.algorithm == 'Dense Deep Learning'):
 
                 # define the keras model
                 model = Sequential()
+                print("first neuron",self.firstNeuronNum )
+                print("second neuron", self.secondNeuronNum)
                 model.add(Dense(self.firstNeuronNum, input_dim=self.secondNeuronNum, activation='relu'))
                 model.add(Dense(self.secondNeuronNum, activation='relu'))
+                print("value count", self.valueCount)
                 model.add(Dense(self.valueCount, activation='softmax'))
 
-
+                print("loss category", self.lossCategory)
                 # compile the keras model
                 model.compile(loss=self.lossCategory, optimizer='adam', metrics=['accuracy'])
 
@@ -159,13 +157,10 @@ class makingModel:
                 csvPath = path + "/Target_Values.csv"
                 self.targetValuesData.to_csv(csvPath, index=False, header=False)
 
-                # result = model.summary()
-
 
             # end time
             endTime=time.time()
 
-            #self.resultBox.insert('end',result)
             self.resultBox.insert('end', f"Accuracy: {accuracy * 100}\n")
             self.resultBox.insert('end', f"Runtime of the program is {endTime-startTime}\n")
             self.resultBox.place(x=50, y=125)

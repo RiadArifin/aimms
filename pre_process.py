@@ -20,10 +20,8 @@ class preProcess:
         data_scaler = StandardScaler().fit(array)
         data_rescaled = data_scaler.transform(array)
         set_printoptions(precision=2)
-        #print("\nRescaled data:\n", data_rescaled[0:columnLength])
 
         df = pd.DataFrame(array, columns=list(data))
-        #print(df)
 
         return df
 
@@ -33,9 +31,7 @@ class preProcess:
         data_scaler = preprocessing.MinMaxScaler(feature_range=(0, 1))
         data_rescaled = data_scaler.fit_transform(array)
         set_printoptions(precision=1)
-        #print("\nScaled data:\n", data_rescaled[0:columnLength])
 
         df = pd.DataFrame(array, columns=list(data))
-        #print(df)
 
         return df

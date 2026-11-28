@@ -92,32 +92,22 @@ class preProcessingOption:
 
         # adding controls to feature selection page
         columnListBoxLabel = ct.CTkLabel(self.featureSelection_page, text="Selected Columns")
-        columnListBoxLabel.place(x=365, y=80)
+        columnListBoxLabel.place(x=420, y=80)
 
-        #columnListBoxFrame = ct.CTkFrame(self.featureSelection_page)
-        listScrollbar=ct.CTkScrollbar(self.featureSelection_page, orientation=VERTICAL)
-        columnListBox = Listbox(self.featureSelection_page, height=20, width=40)#,yscrollcommand=listScrollbar.set)
-        #columnListBox=ct.CTkTextbox(self.train_page, height=20, width=40)
-        #listScrollbar.configure(command=columnListBox.yview)
-        #listScrollbar.pack(side=RIGHT,fill=Y)
+        columnListBox = Listbox(self.featureSelection_page, height=14, width=30)
 
-
-        #columnListBoxFrame.pack(side=RIGHT)
-        #columnListBoxFrame.pack_propagate(False)
-        #columnListBoxFrame.configure(height=20, width=40)
-        #columnListBoxFrame.place(x=200, y=300)
-        columnListBox.place(x=400, y=125)
+        columnListBox.place(x=380, y=125)
 
         scoreTreeViewLabel = ct.CTkLabel(self.featureSelection_page, text="Scores of Columns")
-        scoreTreeViewLabel.place(x=105, y=80)
+        scoreTreeViewLabel.place(x=130, y=80)
 
-        scoreTreeView = ttk.Treeview(self.featureSelection_page, selectmode="extended", height=15)
+        scoreTreeView = ttk.Treeview(self.featureSelection_page, selectmode="extended", height=10)
         scoreTreeView["columns"] = ("Column", "Score")
         scoreTreeView.column("#0", width=0)
         scoreTreeView.heading("#0", text="")
-        scoreTreeView.column("Column", width=150, anchor='c')
+        scoreTreeView.column("Column", width=140, anchor='c')
         scoreTreeView.heading("Column", text="Column")
-        scoreTreeView.column("Score", width=150, anchor='c')
+        scoreTreeView.column("Score", width=140, anchor='c')
         scoreTreeView.heading("Score", text="Score")
 
         scoreTreeView.place(x=50, y=125)
@@ -131,9 +121,6 @@ class preProcessingOption:
         numberOfColumnsEntry = ct.CTkEntry(self.featureSelection_page, width=50, height=30, corner_radius=10)
         numberOfColumnsEntry.insert(0, str(defaultColumnNumber))
         numberOfColumnsEntry.place(x=175, y=25)
-
-
-
 
 
         targetColumnLabel = ct.CTkLabel(self.featureSelection_page, text="Target Column: ", font=('Bold', 15))

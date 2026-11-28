@@ -10,8 +10,6 @@ class changePage:
         self.count =count
 
 
-
-
     def move_back_page(self):
 
         if not self.count == 0:
