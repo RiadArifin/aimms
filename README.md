@@ -28,6 +28,7 @@ The interface is built with [CustomTkinter](https://github.com/TomSchimansky/Cus
 ├── pre_process.py             # Label encoding, standardization and scaling helpers
 ├── feature_selection.py       # Applies preprocessing, runs SelectKBest, builds the train page
 ├── model_maker.py             # Builds, trains, evaluates and saves the model
+├── LICENSE                    # MIT License
 └── docs/
     └── Aimms_User_Manual.pdf  # Step-by-step user manual with screenshots
 ```
@@ -111,6 +112,10 @@ New data must contain the same selected columns, in the same order, and go throu
 - **The RNN LSTM model gets 2-D input.** The data is not reshaped to the `(samples, features, 1)` shape the LSTM expects.
 - **Two-class targets use softmax on one output.** That output is always 1. With `binary_crossentropy`, the last layer should use `sigmoid`.
 
+## Author
+
+Md Riad Arifin
+
 ## License
 
-Add a license of your choice, for example MIT, in a `LICENSE` file.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
